@@ -1,0 +1,15 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    browser=p.chromium.launch(headless=False) 
+    page=browser.new_page()
+    page.goto("https://demoqa.com/automation-practice-form/")
+    page.locator('//input[@placeholder="First Name"]').fill("Nilesh")
+    page.locator('//input[@placeholder="Last Name"]').fill("Pimple")
+    page.locator('//input[@id="userEmail"]').type("nilesh@gmail.com")
+    page.locator('//input[@value="Male"]').click()
+    page.locator('//input[@placeholder="Mobile Number"]').type("98888888888")
+    page.locator('//input[@id="dateOfBirthInput"]').click()
+    page.locator('//div[@aria-label="Choose Wednesday, November 18th, 2026"]').click()
+    page.locator('//input[@id="hobbies-checkbox-1"]').check()
+    page.locator('//input[@id="hobbies-checkbox-2"]').check()
+    page.wait_for_timeout(5000)
